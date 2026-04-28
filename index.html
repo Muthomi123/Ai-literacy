@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Literacy — Understanding Artificial Intelligence</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Segoe UI',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.75;
+  color:#1a1a2e;
+  background:#f0f2ff;
+}
+
+:root{
+  --purple:#6c47ff;
+  --purple-light:#ede9ff;
+  --teal:#00b894;
+  --teal-light:#d4f5ec;
+  --coral:#ff6b6b;
+  --coral-light:#ffe0e0;
+  --amber:#f9a825;
+  --amber-light:#fff8e1;
+  --blue:#2979ff;
+  --blue-light:#e3eeff;
+  --pink:#e91e8c;
+  --pink-light:#fce4f3;
+  --dark:#1a1a2e;
+  --mid:#444466;
+  --soft:#7a7a99;
+  --white:#ffffff;
+  --card-bg:#ffffff;
+  --page-bg:#f0f2ff;
+}
+
+/* NAV */
+nav{
+  background:#1a1a2e;
+  padding:0 2rem;
+  display:flex;
+  align-items:center;
+  gap:0;
+  overflow-x:auto;
+  white-space:nowrap;
+  position:sticky;
+  top:0;
+  z-index:200;
+}
+.nav-brand{
+  font-size:15px;
+  font-weight:700;
+  color:#fff;
+  margin-right:1.5rem;
+  padding:1rem 0;
+  letter-spacing:-0.02em;
+}
+.nav-brand span{color:#a78bfa;}
+nav a{
+  display:inline-block;
+  padding:1rem 0.9rem;
+  font-size:13px;
+  color:rgba(255,255,255,0.6);
+  text-decoration:none;
+  border-bottom:2px solid transparent;
+  transition:color 0.2s,border-color 0.2s;
+}
+nav a:hover,nav a.active{
+  color:#fff;
+  border-bottom-color:#a78bfa;
+}
+
+/* PROGRESS */
+.prog-wrap{
+  background:#1a1a2e;
+  padding:0 2rem 0.6rem;
+}
+.prog-track{
+  background:rgba(255,255,255,0.15);
+  border-radius:99px;
+  height:3px;
+  max-width:960px;
+  margin:0 auto;
+}
+.prog-fill{
+  background:linear-gradient(90deg,#6c47ff,#00b894);
+  height:3px;
+  border-radius:99px;
+  width:0%;
+  transition:width 0.4s ease;
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#1a1a2e 0%,#2d1b69 50%,#1a3a5c 100%);
+  padding:5rem 2rem 4rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-80px;right:-80px;
+  width:320px;height:320px;
+  background:rgba(108,71,255,0.2);
+  border-radius:50%;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:-60px;left:-60px;
+  width:240px;height:240px;
+  background:rgba(0,184,148,0.15);
+  border-radius:50%;
+}
+.hero-badge{
+  display:inline-block;
+  background:rgba(108,71,255,0.3);
+  color:#c4b5fd;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:6px 16px;
+  border-radius:99px;
+  margin-bottom:1.5rem;
+  border:1px solid rgba(167,139,250,0.3);
+}
+.hero h1{
+  font-size:3rem;
+  font-weight:800;
+  color:#fff;
+  line-height:1.15;
+  margin-bottom:1.25rem;
+  letter-spacing:-0.03em;
+  position:relative;
+  z-index:1;
+}
+.hero h1 span{
+  background:linear-gradient(90deg,#a78bfa,#34d399);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero p{
+  color:rgba(255,255,255,0.75);
+  font-size:1.1rem;
+  max-width:580px;
+  margin:0 auto 2.5rem;
+  position:relative;
+  z-index:1;
+}
+.hero-pills{
+  display:flex;
+  justify-content:center;
+  gap:0.75rem;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:1;
+}
+.hero-pill{
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.85);
+  font-size:13px;
+  padding:6px 16px;
+  border-radius:99px;
+}
+
+/* SECTION WRAPPER */
+.section{
+  max-width:900px;
+  margin:2.5rem auto;
+  padding:0 1.5rem;
+}
+
+/* SECTION HEADER */
+.sec-header{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  margin-bottom:1.5rem;
+}
+.sec-num{
+  width:44px;height:44px;
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;
+  color:#fff;
+  flex-shrink:0;
+}
+.sec-num.purple{background:var(--purple);}
+.sec-num.teal{background:var(--teal);}
+.sec-num.coral{background:var(--coral);}
+.sec-num.blue{background:var(--blue);}
+.sec-num.amber{background:var(--amber);}
+
+.sec-title h2{
+  font-size:1.5rem;
+  font-weight:700;
+  color:var(--dark);
+  letter-spacing:-0.02em;
+  line-height:1.2;
+}
+.sec-title .label{
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--soft);
+}
+
+/* WHITE CARD */
+.card-panel{
+  background:#fff;
+  border-radius:20px;
+  padding:2rem 2.25rem;
+  margin-bottom:1.25rem;
+  box-shadow:0 2px 20px rgba(26,26,46,0.06);
+}
+
+/* OBJECTIVES */
+.objectives{
+  background:linear-gradient(135deg,var(--purple-light),var(--blue-light));
+  border-radius:16px;
+  padding:1.75rem 2rem;
+  margin:1.5rem 0;
+  border:1px solid rgba(108,71,255,0.15);
+}
+.objectives h3{
+  font-size:13px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:#6c47ff;
+  margin-bottom:1rem;
+}
+.objectives ol{
+  padding-left:1.2rem;
+}
+.objectives ol li{
+  color:#2d1b69;
+  margin-bottom:0.5rem;
+  font-size:0.96rem;
+}
+
+/* CONCEPT CARDS */
+.concept-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:1rem;
+  margin:1.5rem 0;
+}
+.concept-card{
+  border-radius:16px;
+  padding:1.25rem 1.25rem 1.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.concept-card::before{
+  content:'';
+  position:absolute;
+  top:-20px;right:-20px;
+  width:80px;height:80px;
+  border-radius:50%;
+  opacity:0.15;
+}
+.concept-card.c1{background:var(--purple-light);}
+.concept-card.c1::before{background:var(--purple);}
+.concept-card.c2{background:var(--teal-light);}
+.concept-card.c2::before{background:var(--teal);}
+.concept-card.c3{background:var(--amber-light);}
+.concept-card.c3::before{background:var(--amber);}
+.concept-card.c4{background:var(--blue-light);}
+.concept-card.c4::before{background:var(--blue);}
+
+.concept-card .cc-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;margin-bottom:0.85rem;color:#fff;
+  font-weight:800;
+}
+.c1 .cc-icon{background:var(--purple);}
+.c2 .cc-icon{background:var(--teal);}
+.c3 .cc-icon{background:var(--amber);}
+.c4 .cc-icon{background:var(--blue);}
+
+.concept-card h4{
+  font-size:14px;font-weight:700;margin-bottom:0.4rem;
+}
+.c1 h4{color:#3c2095;}
+.c2 h4{color:#065f46;}
+.c3 h4{color:#7c4f00;}
+.c4 h4{color:#1e40af;}
+
+.concept-card p{
+  font-size:13px;line-height:1.6;
+}
+.c1 p{color:#4c3180;}
+.c2 p{color:#0d5941;}
+.c3 p{color:#6b4200;}
+.c4 p{color:#1e3a6e;}
+
+/* PULL QUOTE */
+.pull-quote{
+  background:linear-gradient(135deg,#1a1a2e,#2d1b69);
+  border-radius:16px;
+  padding:1.75rem 2rem;
+  margin:1.75rem 0;
+  color:#e0d9ff;
+  font-size:1.05rem;
+  font-style:italic;
+  line-height:1.7;
+  position:relative;
+}
+.pull-quote::before{
+  content:'\201C';
+  font-size:4rem;
+  line-height:0.5;
+  color:#6c47ff;
+  position:absolute;
+  top:1.5rem;left:1.5rem;
+  font-style:normal;
+}
+.pull-quote p{padding-left:2rem;}
+
+/* EXAMPLE LIST */
+.ex-list{list-style:none;padding:0;margin:1.25rem 0;}
+.ex-list li{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:0.9rem 1rem;
+  border-radius:12px;
+  margin-bottom:0.6rem;
+  transition:background 0.15s;
+}
+.ex-list li:hover{background:#f8f6ff;}
+.ex-tag{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;
+  padding:4px 10px;border-radius:6px;white-space:nowrap;margin-top:1px;
+  flex-shrink:0;
+}
+.ex-tag.t1{background:#ede9ff;color:#5b21b6;}
+.ex-tag.t2{background:#d4f5ec;color:#065f46;}
+.ex-tag.t3{background:#ffe0e0;color:#9b1c1c;}
+.ex-tag.t4{background:#fff8e1;color:#7c4f00;}
+.ex-tag.t5{background:#e3eeff;color:#1e3a8a;}
+.ex-tag.t6{background:#fce4f3;color:#831843;}
+.ex-list li span:last-child{font-size:14px;color:#444466;line-height:1.6;}
+
+/* CONCERN GRID */
+.concern-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;margin:1.5rem 0;
+}
+@media(max-width:580px){.concern-grid{grid-template-columns:1fr;}}
+.concern-card{
+  border-radius:16px;padding:1.4rem 1.5rem;
+}
+.concern-card.bias{background:var(--amber-light);border:1px solid rgba(249,168,37,0.25);}
+.concern-card.accuracy{background:var(--coral-light);border:1px solid rgba(255,107,107,0.25);}
+.concern-card.privacy{background:var(--purple-light);border:1px solid rgba(108,71,255,0.2);}
+.concern-card.depend{background:var(--teal-light);border:1px solid rgba(0,184,148,0.2);}
+.concern-title{
+  font-size:13px;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.07em;margin-bottom:0.6rem;
+}
+.bias .concern-title{color:#b45309;}
+.accuracy .concern-title{color:#b91c1c;}
+.privacy .concern-title{color:#5b21b6;}
+.depend .concern-title{color:#065f46;}
+.concern-card p{font-size:14px;line-height:1.65;}
+.bias p{color:#78350f;}
+.accuracy p{color:#7f1d1d;}
+.privacy p{color:#4c1d95;}
+.depend p{color:#064e3b;}
+
+/* STEPS */
+.steps-list{list-style:none;padding:0;margin:1.5rem 0;}
+.step-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.1rem;border-radius:14px;
+  margin-bottom:0.75rem;
+  background:#fafafe;
+  border:1px solid #ededfa;
+  transition:background 0.15s;
+}
+.step-item:hover{background:#f3f0ff;}
+.step-num{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  color:#fff;font-size:14px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.step-body strong{
+  display:block;font-size:14px;font-weight:700;
+  color:var(--dark);margin-bottom:3px;
+}
+.step-body span{font-size:14px;color:var(--mid);line-height:1.6;}
+
+/* QUIZ */
+.quiz-wrap{
+  background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);
+  padding:3rem 0;
+  margin:2.5rem 0;
+}
+.quiz-inner{
+  max-width:900px;margin:0 auto;padding:0 1.5rem;
+}
+.quiz-header{margin-bottom:2.5rem;}
+.quiz-badge{
+  display:inline-block;
+  background:rgba(108,71,255,0.25);
+  color:#c4b5fd;
+  font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.08em;
+  padding:5px 14px;border-radius:99px;
+  margin-bottom:0.75rem;
+  border:1px solid rgba(167,139,250,0.3);
+}
+.quiz-header h2{
+  font-size:1.8rem;font-weight:800;color:#fff;
+  letter-spacing:-0.02em;margin-bottom:0.4rem;
+}
+.quiz-header p{color:rgba(255,255,255,0.6);font-size:14px;}
+
+.q-block{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:18px;
+  padding:1.75rem;
+  margin-bottom:1.25rem;
+}
+.q-num{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.08em;color:#a78bfa;margin-bottom:0.5rem;
+}
+.q-text{
+  font-size:1rem;color:#e8e3ff;
+  margin-bottom:1.25rem;line-height:1.6;font-weight:500;
+}
+.opts{display:flex;flex-direction:column;gap:0.5rem;}
+.opt-btn{
+  display:flex;align-items:center;gap:0.85rem;
+  padding:0.75rem 1rem;
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:12px;
+  background:rgba(255,255,255,0.04);
+  color:rgba(255,255,255,0.8);
+  font-size:14px;font-family:inherit;
+  cursor:pointer;text-align:left;
+  transition:background 0.15s,border-color 0.15s;
+}
+.opt-btn:hover:not(:disabled){
+  background:rgba(108,71,255,0.2);
+  border-color:rgba(108,71,255,0.5);
+  color:#fff;
+}
+.opt-letter{
+  width:26px;height:26px;border-radius:8px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:rgba(255,255,255,0.7);
+  flex-shrink:0;
+}
+.opt-btn.correct{
+  background:rgba(0,184,148,0.2);
+  border-color:rgba(0,184,148,0.5);
+  color:#6ee7b7;
+}
+.opt-btn.correct .opt-letter{
+  background:#00b894;border-color:#00b894;color:#fff;
+}
+.opt-btn.wrong{
+  background:rgba(255,107,107,0.15);
+  border-color:rgba(255,107,107,0.4);
+  color:#fca5a5;
+}
+.opt-btn.wrong .opt-letter{
+  background:#ff6b6b;border-color:#ff6b6b;color:#fff;
+}
+.opt-btn.reveal{
+  background:rgba(0,184,148,0.1);
+  border-color:rgba(0,184,148,0.35);
+  color:#6ee7b7;
+}
+.opt-btn.reveal .opt-letter{
+  background:#00b894;border-color:#00b894;color:#fff;
+}
+.q-feedback{
+  margin-top:0.85rem;
+  padding:0.7rem 1rem;
+  border-radius:10px;
+  font-size:13px;line-height:1.6;
+  display:none;
+}
+.q-feedback.show{display:block;}
+.q-feedback.ok{background:rgba(0,184,148,0.15);color:#6ee7b7;border:1px solid rgba(0,184,148,0.3);}
+.q-feedback.no{background:rgba(255,107,107,0.12);color:#fca5a5;border:1px solid rgba(255,107,107,0.3);}
+
+/* RESULT */
+.quiz-result{
+  display:none;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:20px;
+  padding:2.5rem;
+  text-align:center;
+  margin-top:1.5rem;
+}
+.quiz-result.show{display:block;}
+.res-score{font-size:4rem;font-weight:800;color:#fff;letter-spacing:-0.03em;}
+.res-score span{
+  background:linear-gradient(90deg,#a78bfa,#34d399);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.res-label{font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:#a78bfa;margin-bottom:1rem;}
+.res-msg{color:rgba(255,255,255,0.7);font-size:0.96rem;max-width:420px;margin:0 auto 1.5rem;line-height:1.7;}
+.retry-btn{
+  background:linear-gradient(135deg,#6c47ff,#2979ff);
+  color:#fff;font-size:13px;font-weight:700;
+  padding:0.65rem 1.75rem;border-radius:99px;
+  border:none;cursor:pointer;font-family:inherit;
+  transition:opacity 0.15s;
+}
+.retry-btn:hover{opacity:0.85;}
+
+/* SUMMARY */
+.summary-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1rem;margin:1.5rem 0;
+}
+.summary-card{
+  border-radius:16px;padding:1.3rem 1.4rem;
+  display:flex;align-items:flex-start;gap:0.9rem;
+}
+.summary-card.s1{background:var(--purple-light);}
+.summary-card.s2{background:var(--teal-light);}
+.summary-card.s3{background:var(--coral-light);}
+.summary-card.s4{background:var(--amber-light);}
+.summary-card.s5{background:var(--blue-light);}
+
+.s-num{
+  width:30px;height:30px;border-radius:8px;
+  color:#fff;font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.s1 .s-num{background:#6c47ff;}
+.s2 .s-num{background:#00b894;}
+.s3 .s-num{background:#ff6b6b;}
+.s4 .s-num{background:#f9a825;}
+.s5 .s-num{background:#2979ff;}
+
+.summary-card p{font-size:14px;line-height:1.65;}
+.s1 p{color:#3c2095;}
+.s2 p{color:#064e3b;}
+.s3 p{color:#7f1d1d;}
+.s4 p{color:#78350f;}
+.s5 p{color:#1e3a8a;}
+
+/* FOOTER */
+footer{
+  background:#1a1a2e;
+  text-align:center;
+  padding:2rem;
+  font-size:13px;
+  color:rgba(255,255,255,0.4);
+  margin-top:3rem;
+}
+footer strong{color:rgba(255,255,255,0.7);}
+
+/* UTILITY */
+.body-text{color:var(--mid);margin-bottom:1.1rem;font-size:15px;}
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <span class="nav-brand">AI <span>Literacy</span></span>
+  <a href="#intro">Introduction</a>
+  <a href="#what-is-ai">What is AI?</a>
+  <a href="#everyday">Daily Life</a>
+  <a href="#critical">Critical Thinking</a>
+  <a href="#responsible">Responsible Use</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#summary">Summary</a>
+</nav>
+
+<div class="prog-wrap">
+  <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+</div>
+
+<!-- HERO -->
+<div class="hero" id="intro">
+  <div class="hero-badge">Digital Literacy Module</div>
+  <h1>Understanding<br><span>AI Literacy</span></h1>
+  <p>A 10-minute interactive introduction to artificial intelligence — what it is, where it appears in your life, and how to engage with it critically and responsibly.</p>
+  <div class="hero-pills">
+    <span class="hero-pill">10 min read</span>
+    <span class="hero-pill">University level</span>
+    <span class="hero-pill">5-question quiz</span>
+    <span class="hero-pill">Instant feedback</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="section" id="intro-body">
+  <div class="card-panel">
+    <div class="sec-header">
+      <div class="sec-num purple">&#9670;</div>
+      <div class="sec-title">
+        <div class="label">Getting started</div>
+        <h2>Why AI literacy matters</h2>
+      </div>
+    </div>
+    <p class="body-text">Artificial intelligence is no longer a technology of the future — it is embedded in the tools we use daily, the decisions made about us, and the information we encounter online. As a university student and future professional, understanding AI is not optional.</p>
+    <p class="body-text">AI literacy does not require you to become a programmer or data scientist. It means being able to understand, evaluate, and engage with AI systems thoughtfully — knowing what they can do, what they cannot, and what their wider implications are.</p>
+    <div class="objectives">
+      <h3>Learning objectives</h3>
+      <ol>
+        <li>Explain what artificial intelligence is and how it learns from data</li>
+        <li>Identify AI tools you already use in everyday life</li>
+        <li>Recognise key limitations and ethical concerns around AI</li>
+        <li>Apply principles of responsible AI use in academic and professional contexts</li>
+      </ol>
+    </div>
+    <p class="body-text" style="margin-bottom:0;">Work through each section in order, then test your understanding with the quiz at the end.</p>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<div class="section" id="what-is-ai">
+  <div class="card-panel">
+    <div class="sec-header">
+      <div class="sec-num purple">1</div>
+      <div class="sec-title">
+        <div class="label">Section 1</div>
+        <h2>What is artificial intelligence?</h2>
+      </div>
+    </div>
+    <p class="body-text">Artificial intelligence refers to computer systems designed to perform tasks that would normally require human intelligence — such as understanding language, recognising images, making decisions, or generating content.</p>
+    <p class="body-text">Modern AI does not follow a rigid set of hand-coded rules. Instead, it <em>learns</em> by analysing large quantities of data and detecting patterns within it. This approach is called <strong>machine learning</strong>.</p>
+
+    <div class="pull-quote"><p>AI is not magic — it is statistics applied to data at enormous scale.</p></div>
+
+    <div class="concept-grid">
+      <div class="concept-card c1">
+        <div class="cc-icon">ML</div>
+        <h4>Machine learning</h4>
+        <p>Systems that improve by learning from examples, rather than being explicitly programmed for every scenario.</p>
+      </div>
+      <div class="concept-card c2">
+        <div class="cc-icon">LLM</div>
+        <h4>Large language models</h4>
+        <p>AI trained on vast text data to generate and respond to written language. ChatGPT and Claude are examples.</p>
+      </div>
+      <div class="concept-card c3">
+        <div class="cc-icon">TD</div>
+        <h4>Training data</h4>
+        <p>Datasets used to teach an AI model. The quality of this data directly shapes what the AI knows and how it behaves.</p>
+      </div>
+      <div class="concept-card c4">
+        <div class="cc-icon">GEN</div>
+        <h4>Generative AI</h4>
+        <p>AI that can create new content — text, images, audio — based on patterns learned from existing material.</p>
+      </div>
+    </div>
+
+    <p class="body-text" style="margin-bottom:0;">It is important to understand that AI systems do not <em>understand</em> the world the way humans do. They identify statistical patterns in data. This distinction matters enormously for how we interpret and rely on their outputs.</p>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section" id="everyday">
+  <div class="card-panel">
+    <div class="sec-header">
+      <div class="sec-num teal">2</div>
+      <div class="sec-title">
+        <div class="label">Section 2</div>
+        <h2>AI in everyday life</h2>
+      </div>
+    </div>
+    <p class="body-text">You almost certainly already use AI tools regularly — often without realising it. Recognising where AI is at work is the first step towards engaging with it critically.</p>
+    <ul class="ex-list">
+      <li><span class="ex-tag t1">Search</span><span>Search engines use AI to rank results and personalise suggestions. The results you see are shaped by algorithms, not a neutral index.</span></li>
+      <li><span class="ex-tag t2">Writing</span><span>Tools like Grammarly, Microsoft Copilot, and Google Docs' smart compose use AI to suggest edits, completions, and summaries.</span></li>
+      <li><span class="ex-tag t3">Content feeds</span><span>Social media platforms use AI to decide what content appears in your feed, influencing what information you are exposed to.</span></li>
+      <li><span class="ex-tag t4">Navigation</span><span>Google Maps uses AI to predict traffic, optimise routes, and estimate travel times in real time.</span></li>
+      <li><span class="ex-tag t5">Customer service</span><span>Many chatbots you encounter are AI-powered language models, responding to queries without any human involvement.</span></li>
+      <li><span class="ex-tag t6">Healthcare</span><span>AI systems assist in analysing medical imaging, flagging potential diagnoses, and personalising treatment recommendations.</span></li>
+    </ul>
+    <p class="body-text" style="margin-bottom:0;">Notice that AI is present across personal, professional, and civic life. This is why literacy — not just passive usage — matters.</p>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section" id="critical">
+  <div class="card-panel">
+    <div class="sec-header">
+      <div class="sec-num coral">3</div>
+      <div class="sec-title">
+        <div class="label">Section 3</div>
+        <h2>Thinking critically about AI</h2>
+      </div>
+    </div>
+    <p class="body-text">Being AI-literate means going beyond using AI tools — it means understanding their limitations and the questions we should be asking about them.</p>
+
+    <div class="concern-grid">
+      <div class="concern-card bias">
+        <div class="concern-title">Bias</div>
+        <p>AI systems trained on biased data reproduce and amplify those biases — leading to documented discrimination in hiring, lending, and facial recognition.</p>
+      </div>
+      <div class="concern-card accuracy">
+        <div class="concern-title">Accuracy</div>
+        <p>AI can produce plausible-sounding but factually incorrect information — known as "hallucination." Always verify important claims independently.</p>
+      </div>
+      <div class="concern-card privacy">
+        <div class="concern-title">Privacy</div>
+        <p>Many AI systems are trained on or collect personal data. Understanding what data is captured — and by whom — is a fundamental literacy skill.</p>
+      </div>
+      <div class="concern-card depend">
+        <div class="concern-title">Dependency</div>
+        <p>Over-reliance on AI can erode critical thinking and writing skills. AI should augment human thinking, not replace it.</p>
+      </div>
+    </div>
+
+    <div class="pull-quote"><p>The question is not whether to use AI — it is how to use it without losing your capacity for independent thought.</p></div>
+    <p class="body-text" style="margin-bottom:0;">A critical approach also means asking: Who built this system? Who benefits from its deployment? Whose interests might be underserved or harmed?</p>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section" id="responsible">
+  <div class="card-panel">
+    <div class="sec-header">
+      <div class="sec-num blue">4</div>
+      <div class="sec-title">
+        <div class="label">Section 4</div>
+        <h2>Using AI responsibly</h2>
+      </div>
+    </div>
+    <p class="body-text">As AI tools become more integrated into academic and professional settings, developing a principled approach to their use is essential.</p>
+    <ol class="steps-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Verify before you trust</strong>
+          <span>Treat AI outputs as a starting point, not a final answer. Cross-check factual claims using authoritative sources, especially for academic work.</span>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Be transparent about your use</strong>
+          <span>In academic contexts, disclose when and how you have used AI tools. Most universities now have policies on this — know and follow yours.</span>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Protect personal and sensitive data</strong>
+          <span>Do not input confidential or sensitive information into public AI tools. Understand the data practices of the tools you use.</span>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Maintain your own thinking</strong>
+          <span>Use AI as a thinking partner, not a replacement for your own analysis. Engaging critically with AI outputs strengthens rather than weakens your skills.</span>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Consider the broader impact</strong>
+          <span>Think about the environmental cost of AI, its labour implications, and who benefits from its use in any given context.</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-wrap" id="quiz">
+  <div class="quiz-inner">
+    <div class="quiz-header">
+      <div class="quiz-badge">Check your understanding</div>
+      <h2>Knowledge quiz</h2>
+      <p>Answer all five questions — feedback is given immediately after each answer.</p>
+    </div>
+
+    <div class="q-block" id="q1">
+      <div class="q-num">Question 1 of 5</div>
+      <div class="q-text">Which of the following best describes how modern AI systems learn?</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(this,'q1',false)"><span class="opt-letter">A</span>They are programmed with a complete set of rules by human experts</button>
+        <button class="opt-btn" onclick="answer(this,'q1',true)"><span class="opt-letter">B</span>They identify patterns in large datasets through machine learning</button>
+        <button class="opt-btn" onclick="answer(this,'q1',false)"><span class="opt-letter">C</span>They browse the internet in real time to answer each query</button>
+        <button class="opt-btn" onclick="answer(this,'q1',false)"><span class="opt-letter">D</span>They replicate human brain activity through biological simulation</button>
+      </div>
+      <div class="q-feedback" id="fb-q1"></div>
+    </div>
+
+    <div class="q-block" id="q2">
+      <div class="q-num">Question 2 of 5</div>
+      <div class="q-text">What is "hallucination" in the context of large language models?</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(this,'q2',false)"><span class="opt-letter">A</span>When an AI becomes confused by ambiguous user instructions</button>
+        <button class="opt-btn" onclick="answer(this,'q2',false)"><span class="opt-letter">B</span>When an AI generates visual content that appears distorted</button>
+        <button class="opt-btn" onclick="answer(this,'q2',true)"><span class="opt-letter">C</span>When an AI produces plausible-sounding but factually incorrect information</button>
+        <button class="opt-btn" onclick="answer(this,'q2',false)"><span class="opt-letter">D</span>When an AI crashes due to insufficient processing power</button>
+      </div>
+      <div class="q-feedback" id="fb-q2"></div>
+    </div>
+
+    <div class="q-block" id="q3">
+      <div class="q-num">Question 3 of 5</div>
+      <div class="q-text">Why might an AI hiring tool produce biased results?</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(this,'q3',false)"><span class="opt-letter">A</span>Because it was deliberately programmed to favour certain applicants</button>
+        <button class="opt-btn" onclick="answer(this,'q3',true)"><span class="opt-letter">B</span>Because it was trained on historical data that reflected existing human biases</button>
+        <button class="opt-btn" onclick="answer(this,'q3',false)"><span class="opt-letter">C</span>Because AI systems are incapable of processing human names</button>
+        <button class="opt-btn" onclick="answer(this,'q3',false)"><span class="opt-letter">D</span>Because the AI lacks access to applicants' educational records</button>
+      </div>
+      <div class="q-feedback" id="fb-q3"></div>
+    </div>
+
+    <div class="q-block" id="q4">
+      <div class="q-num">Question 4 of 5</div>
+      <div class="q-text">Which of the following is an example of AI being used in everyday life?</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(this,'q4',false)"><span class="opt-letter">A</span>Using a printed dictionary to look up a word</button>
+        <button class="opt-btn" onclick="answer(this,'q4',false)"><span class="opt-letter">B</span>Writing an essay by hand</button>
+        <button class="opt-btn" onclick="answer(this,'q4',true)"><span class="opt-letter">C</span>Receiving personalised content recommendations on a streaming platform</button>
+        <button class="opt-btn" onclick="answer(this,'q4',false)"><span class="opt-letter">D</span>Sending a text message to a friend</button>
+      </div>
+      <div class="q-feedback" id="fb-q4"></div>
+    </div>
+
+    <div class="q-block" id="q5">
+      <div class="q-num">Question 5 of 5</div>
+      <div class="q-text">What should you do before submitting academic work that involved an AI tool?</div>
+      <div class="opts">
+        <button class="opt-btn" onclick="answer(this,'q5',false)"><span class="opt-letter">A</span>Delete all evidence that AI was used to avoid penalties</button>
+        <button class="opt-btn" onclick="answer(this,'q5',true)"><span class="opt-letter">B</span>Disclose your use of the AI tool in accordance with your institution's policy</button>
+        <button class="opt-btn" onclick="answer(this,'q5',false)"><span class="opt-letter">C</span>Submit the AI output directly without any personal review</button>
+        <button class="opt-btn" onclick="answer(this,'q5',false)"><span class="opt-letter">D</span>Ask the AI tool itself whether your use was appropriate</button>
+      </div>
+      <div class="q-feedback" id="fb-q5"></div>
+    </div>
+
+    <div class="quiz-result" id="quiz-result">
+      <div class="res-score"><span id="res-score-val">0</span> / 5</div>
+      <div class="res-label">Your score</div>
+      <div class="res-msg" id="res-msg"></div>
+      <button class="retry-btn" onclick="resetQuiz()">Try again</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="section" id="summary">
+  <div class="card-panel">
+    <div class="sec-header">
+      <div class="sec-num amber">&#10003;</div>
+      <div class="sec-title">
+        <div class="label">Summary</div>
+        <h2>Key takeaways</h2>
+      </div>
+    </div>
+    <p class="body-text">You have completed this introduction to AI literacy. Here are the five core ideas to carry forward:</p>
+    <div class="summary-grid">
+      <div class="summary-card s1"><div class="s-num">1</div><p>AI learns by identifying patterns in large datasets — it does not understand the world the way humans do, and this distinction matters.</p></div>
+      <div class="summary-card s2"><div class="s-num">2</div><p>AI is embedded in everyday tools — from search engines and social feeds to healthcare and navigation — often invisibly.</p></div>
+      <div class="summary-card s3"><div class="s-num">3</div><p>AI systems can produce inaccurate information and reflect or amplify existing societal biases from their training data.</p></div>
+      <div class="summary-card s4"><div class="s-num">4</div><p>Critical AI literacy means asking who built a system, what data it trained on, and whose interests it serves.</p></div>
+      <div class="summary-card s5"><div class="s-num">5</div><p>Responsible use requires transparency, independent verification, data protection, and preserving your capacity for critical thought.</p></div>
+    </div>
+    <p class="body-text" style="margin-top:1rem;margin-bottom:0;color:#6c47ff;font-weight:600;">Continue developing your skills by exploring how AI intersects with your own discipline and professional field.</p>
+  </div>
+</div>
+
+<footer>
+  <strong>AI Literacy</strong> — Digital Literacy Module &nbsp;|&nbsp; University Digital Education Resource
+</footer>
+
+<script>
+var scores={},answered={},totalQ=5;
+var fb={
+  q1:{ok:"Correct. Machine learning — training on large datasets to detect patterns — is the foundation of modern AI.",no:"Not quite. Modern AI learns by detecting patterns in large datasets through machine learning, not hand-coded rules."},
+  q2:{ok:"Correct. 'Hallucination' is when AI generates confident-sounding but factually wrong information — always verify AI outputs.",no:"Not quite. 'Hallucination' refers specifically to AI producing plausible-sounding but factually incorrect information."},
+  q3:{ok:"Correct. AI trained on historically biased data reproduces those biases, causing documented discrimination in hiring and other domains.",no:"Not quite. Bias in AI hiring tools typically arises because the training data reflects historical human biases."},
+  q4:{ok:"Correct. Streaming platforms use AI algorithms to personalise your content feed based on your viewing history.",no:"Not quite. Personalised recommendations on streaming platforms are a clear example of AI in everyday use."},
+  q5:{ok:"Correct. Transparency and compliance with institutional policy is the cornerstone of responsible academic AI use.",no:"Not quite. The responsible approach is to disclose AI use in line with your university's academic integrity policy."}
+};
+
+function answer(btn,qId,isCorrect){
+  if(answered[qId])return;
+  answered[qId]=true;
+  var block=document.getElementById(qId);
+  var btns=block.querySelectorAll('.opt-btn');
+  btns.forEach(function(b){b.disabled=true;});
+  var f=document.getElementById('fb-'+qId);
+  if(isCorrect){
+    btn.classList.add('correct');
+    f.textContent=fb[qId].ok;
+    f.className='q-feedback show ok';
+    scores[qId]=1;
+  } else {
+    btn.classList.add('wrong');
+    f.textContent=fb[qId].no;
+    f.className='q-feedback show no';
+    scores[qId]=0;
+    btns.forEach(function(b){
+      if(b.getAttribute('onclick')&&b.getAttribute('onclick').indexOf('true')!==-1){
+        b.classList.add('reveal');
+      }
+    });
+  }
+  updateProg();
+  if(Object.keys(answered).length===totalQ)showResult();
+}
+
+function showResult(){
+  var total=0;
+  for(var k in scores)total+=scores[k];
+  var r=document.getElementById('quiz-result');
+  document.getElementById('res-score-val').textContent=total;
+  var m=document.getElementById('res-msg');
+  if(total===5)m.textContent='Excellent work. You have demonstrated a strong understanding of AI literacy across all four areas covered in this module.';
+  else if(total>=3)m.textContent='Good effort. You have a solid grasp of the core concepts. Review the sections related to the questions you missed.';
+  else m.textContent='Keep going. Consider revisiting the sections above before retrying — the concepts become clearer on a second read.';
+  r.classList.add('show');
+  setTimeout(function(){r.scrollIntoView({behavior:'smooth',block:'center'});},100);
+}
+
+function resetQuiz(){
+  scores={};answered={};
+  for(var i=1;i<=totalQ;i++){
+    var block=document.getElementById('q'+i);
+    block.querySelectorAll('.opt-btn').forEach(function(b){
+      b.disabled=false;
+      b.className='opt-btn';
+    });
+    var f=document.getElementById('fb-q'+i);
+    f.className='q-feedback';f.textContent='';
+  }
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+  updateProg();
+}
+
+function updateProg(){
+  var ac=Object.keys(answered).length;
+  var fill=document.getElementById('prog-fill');
+  var pct=Math.round((ac/totalQ)*100);
+  fill.style.width=Math.min(pct,100)+'%';
+}
+
+window.addEventListener('scroll',function(){
+  var ids=['intro','what-is-ai','everyday','critical','responsible','quiz','summary'];
+  var links=document.querySelectorAll('nav a');
+  var sp=window.scrollY+120;
+  ids.forEach(function(id){
+    var el=document.getElementById(id)||document.getElementById(id+'-body');
+    if(!el)return;
+    var top=el.offsetTop,bot=top+el.offsetHeight;
+    if(sp>=top&&sp<bot){
+      links.forEach(function(a){a.classList.remove('active');});
+      var ac=document.querySelector('nav a[href="#'+id+'"]');
+      if(ac)ac.classList.add('active');
+    }
+  });
+  if(Object.keys(answered).length===0){
+    var dh=document.documentElement.scrollHeight-window.innerHeight;
+    var pct=dh>0?Math.round((window.scrollY/dh)*100):0;
+    document.getElementById('prog-fill').style.width=pct+'%';
+  }
+});
+</script>
+</body>
+</html>
